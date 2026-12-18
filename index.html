@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="no">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#05070d" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Solsystem" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <title>Solsystem</title>
+    <script type="module" crossorigin src="./assets/index-BFmrT2Z0.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwLfzsYR.css">
+  </head>
+  <body>
+    <div id="scene"></div>
+
+    <header class="topbar">
+      <h1 data-i18n="appTitle">Solsystem</h1>
+      <div class="topbar-actions">
+        <button id="btn-sky" class="chip" data-i18n="skyButton">Synlig nå</button>
+        <button id="btn-lang" class="chip" aria-label="Språk">EN</button>
+      </div>
+    </header>
+
+    <aside id="sky-panel" class="panel" hidden>
+      <div class="panel-head">
+        <h2 data-i18n="skyTitle">Synlig på himmelen</h2>
+        <button id="btn-sky-close" class="icon-btn" aria-label="Lukk">✕</button>
+      </div>
+      <p id="sky-location" class="muted"></p>
+      <p id="sky-sun" class="muted"></p>
+      <button id="btn-geo" class="chip" data-i18n="useMyLocation">Bruk min posisjon</button>
+      <ul id="sky-list" class="sky-list"></ul>
+      <p class="muted small" data-i18n="skyNote">Høyde over horisonten. Grønn = over horisonten. Lysstyrke i magnitude (lavere er klarere).</p>
+    </aside>
+
+    <footer class="timebar">
+      <div class="time-display">
+        <span id="sim-date"></span>
+        <span id="sim-rate" class="muted small"></span>
+      </div>
+      <div class="time-controls">
+        <button id="btn-reverse" class="icon-btn" aria-label="Bakover" title="Bakover">⏪</button>
+        <button id="btn-play" class="icon-btn" aria-label="Pause">⏸</button>
+        <select id="sel-speed" aria-label="Hastighet"></select>
+        <button id="btn-now" class="chip" data-i18n="now">Nå</button>
+      </div>
+    </footer>
+
+  </body>
+</html>
