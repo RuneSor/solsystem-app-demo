@@ -3,7 +3,9 @@
 // everything else from our own origin is cached on first use.
 // Bump CACHE on every change to the app shell.
 const PREFIX = "solsystem-";
-const CACHE = `${PREFIX}v2`;
+const CACHE = `${PREFIX}v4`;
+// Textures get their own cache that survives app updates. Bump only when the texture files change.
+const TEX_CACHE = `${PREFIX}tex-v1`;
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -29,7 +31,7 @@ self.addEventListener("activate", (event) => {
     (async () => {
       // Only delete our own caches: CacheStorage is shared by all apps on runesor.github.io.
       const keys = await caches.keys();
-      await Promise.all(keys.filter((k) => k.startsWith(PREFIX) && k !== CACHE).map((k) => caches.delete(k)));
+      await Promise.all(keys.filter((k) => k.startsWith(PREFIX) && k !== CACHE && k !== TEX_CACHE).map((k) => caches.delete(k)));
       await self.clients.claim();
     })(),
   );
@@ -41,6 +43,11 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   // Other origins (future Horizons proxy etc.) go straight to the network.
   if (url.origin !== self.location.origin) return;
+
+  if (url.pathname.includes("/textures/")) {
+    event.respondWith(cachedTexture(req));
+    return;
+  }
 
   event.respondWith(
     (async () => {
@@ -68,3 +75,17 @@ self.addEventListener("fetch", (event) => {
     })(),
   );
 });
+
+// Textures: cache first, from their own cache. Offline and not cached: the scene keeps its plain colours.
+async function cachedTexture(req) {
+  try {
+    const cache = await caches.open(TEX_CACHE);
+    const hit = await cache.match(req);
+    if (hit) return hit;
+    const res = await fetch(req);
+    if (res.ok) await cache.put(req, res.clone());
+    return res;
+  } catch {
+    return Response.error();
+  }
+}

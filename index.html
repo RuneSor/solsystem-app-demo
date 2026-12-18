@@ -11,8 +11,8 @@
     <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
     <title>Solsystem</title>
-    <script type="module" crossorigin src="./assets/index-BFmrT2Z0.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CwLfzsYR.css">
+    <script type="module" crossorigin src="./assets/index-BXhXG0kA.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-ClJbmteh.css">
   </head>
   <body>
     <div id="scene"></div>
@@ -21,6 +21,7 @@
       <h1 data-i18n="appTitle">Solsystem</h1>
       <div class="topbar-actions">
         <button id="btn-sky" class="chip" data-i18n="skyButton">Synlig nå</button>
+        <button id="btn-about" class="chip" data-i18n="aboutButton">Om</button>
         <button id="btn-lang" class="chip" aria-label="Språk">EN</button>
       </div>
     </header>
@@ -35,6 +36,20 @@
       <button id="btn-geo" class="chip" data-i18n="useMyLocation">Bruk min posisjon</button>
       <ul id="sky-list" class="sky-list"></ul>
       <p class="muted small" data-i18n="skyNote">Høyde over horisonten. Grønn = over horisonten. Lysstyrke i magnitude (lavere er klarere).</p>
+    </aside>
+
+    <aside id="about-panel" class="panel" hidden>
+      <div class="panel-head">
+        <h2 data-i18n="aboutTitle">Om Solsystem</h2>
+        <button id="btn-about-close" class="icon-btn" aria-label="Lukk">✕</button>
+      </div>
+      <p data-i18n="aboutText">Planetene og månene står der de er akkurat nå. Avstander og størrelser er skalert, men retningene er riktige.</p>
+      <h3 data-i18n="creditsTitle">Kreditering</h3>
+      <ul class="credits">
+        <li><a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener" data-i18n="creditTextures">Planetteksturer: Solar System Scope, CC BY 4.0 (basert på NASA-data)</a></li>
+        <li><a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener" data-i18n="creditAstronomy">Posisjoner: Astronomy Engine av Don Cross, MIT-lisens</a></li>
+        <li><a href="https://threejs.org/" target="_blank" rel="noopener" data-i18n="creditThree">3D: three.js, MIT-lisens</a></li>
+      </ul>
     </aside>
 
     <footer class="timebar">
