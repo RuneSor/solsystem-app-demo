@@ -3,7 +3,7 @@
 // everything else from our own origin is cached on first use.
 // Bump CACHE on every change to the app shell.
 const PREFIX = "solsystem-";
-const CACHE = `${PREFIX}v4`;
+const CACHE = `${PREFIX}v9`;
 // Textures get their own cache that survives app updates. Bump only when the texture files change.
 const TEX_CACHE = `${PREFIX}tex-v1`;
 const APP_SHELL = [

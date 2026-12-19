@@ -11,8 +11,8 @@
     <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
     <title>Solsystem</title>
-    <script type="module" crossorigin src="./assets/index-BXhXG0kA.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-ClJbmteh.css">
+    <script type="module" crossorigin src="./assets/index-SkkVR6o9.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DPapFkM6.css">
   </head>
   <body>
     <div id="scene"></div>
@@ -25,6 +25,11 @@
         <button id="btn-lang" class="chip" aria-label="Språk">EN</button>
       </div>
     </header>
+
+    <div class="scale-toggle">
+      <button id="btn-scale" class="chip" aria-pressed="false" data-i18n="realScale">Ekte skala</button>
+      <p id="scale-note" class="muted small" data-i18n="realScaleNote" hidden>Ringene viser hvor planetene er. Trykk på samme planet igjen for å se den på nært hold.</p>
+    </div>
 
     <aside id="sky-panel" class="panel" hidden>
       <div class="panel-head">
@@ -43,7 +48,7 @@
         <h2 data-i18n="aboutTitle">Om Solsystem</h2>
         <button id="btn-about-close" class="icon-btn" aria-label="Lukk">✕</button>
       </div>
-      <p data-i18n="aboutText">Planetene og månene står der de er akkurat nå. Avstander og størrelser er skalert, men retningene er riktige.</p>
+      <p data-i18n="aboutText">Planetene og månene står der de er akkurat nå. Avstander og størrelser er skalert så alt synes, men retningene er riktige. Slå på «Ekte skala» for å se de virkelige forholdene.</p>
       <h3 data-i18n="creditsTitle">Kreditering</h3>
       <ul class="credits">
         <li><a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener" data-i18n="creditTextures">Planetteksturer: Solar System Scope, CC BY 4.0 (basert på NASA-data)</a></li>
@@ -52,9 +57,25 @@
       </ul>
     </aside>
 
+    <section id="info-card" class="info-card" hidden aria-live="polite">
+      <div class="panel-head">
+        <h2 id="info-name"></h2>
+        <button id="btn-overview" class="chip" data-i18n="backToOverview">Oversikt</button>
+      </div>
+      <dl id="info-list" class="info-list"></dl>
+    </section>
+
     <footer class="timebar">
+      <div class="timeline">
+        <span id="timeline-from" class="muted small"></span>
+        <input id="timeline" type="range" step="1" value="0" />
+        <span id="timeline-to" class="muted small"></span>
+      </div>
       <div class="time-display">
-        <span id="sim-date"></span>
+        <span class="date-picker">
+          <span id="sim-date"></span>
+          <input id="inp-date" type="datetime-local" min="1700-01-01T00:00" max="2300-12-31T23:59" />
+        </span>
         <span id="sim-rate" class="muted small"></span>
       </div>
       <div class="time-controls">
